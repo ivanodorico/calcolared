@@ -1,0 +1,30 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:  # Permette di avviare manualmente
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install PyInstaller
+      run: pip install pyinstaller
+
+    - name: Build EXE
+      run: pyinstaller --onefile --windowed --name "Calcolatore IRPEF" --icon icona.ico calcolatore_irpef.py
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: Calcolatore-IRPEF-Windows
+        path: dist/Calcolatore IRPEF.exe

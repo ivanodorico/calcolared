@@ -1,0 +1,16 @@
+# Build files
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+
+# Data files (privacy)
+dati_irpef_*.json
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
